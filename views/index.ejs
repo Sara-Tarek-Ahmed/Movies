@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Movies DB</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <%- include("partials/siteHeader") %>
+
+    <div class="container">
+      <!-- Search -->
+      <input
+        type="text"
+        id="search"
+        placeholder="Search title film or cast.."
+      />
+
+      <!-- Genre Buttons -->
+      <div class="genre-buttons">
+        <a href="/genre/Action">Action</a>
+        <a href="/genre/Drama">Drama</a>
+        <a href="/genre/Comedy">Comedy</a>
+        <a href="/">Latest 20</a>
+      </div>
+
+      <!-- Movies Grid -->
+      <div class="movies-grid">
+        <% movies.forEach(movie => { %>
+        <div class="movie-card">
+          <img src="<%= movie.thumbnail %>" alt="<%= movie.title %>" />
+
+          <h3><%= movie.title %></h3>
+          <p>Year: <%= movie.year %></p>
+          <p>Genres: <%= movie.genres.join(", ") %></p>
+          <a href="/movies/<%= movie._id %>" class="details-btn">Details</a>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <%- include("partials/siteFooter") %>
+
+    <script>
+      const searchInput = document.getElementById("search");
+      searchInput.addEventListener("input", function () {
+        const query = searchInput.value;
+        window.location.href = query ? `/search?q=${query}` : "/";
+      });
+    </script>
+  </body>
+</html>
